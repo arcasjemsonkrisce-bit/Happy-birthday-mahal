@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy birthday, baby!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&family=Playfair+Display:italic,wght@700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #fffafa;
+            --accent: #ffb7c5;
+            --text: #4a4a4a;
+            --rose: #ff85a2;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- PAGE DISPLAY LOGIC --- */
+        #page-two { display: none; }
+
+        .glow-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(255, 183, 197, 0.15) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container, .extension-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- PLAYER STYLES --- */
+        .mp3-player-box {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--accent);
+            box-shadow: 0 5px 15px rgba(255, 133, 162, 0.1);
+            text-align: center;
+        }
+        
+        audio { width: 100%; height: 35px; }
+
+        /* --- CARD STYLES --- */
+        .chapter-card, .long-letter-card {
+            background: white;
+            padding: clamp(30px, 8vw, 60px);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid #f0f0f0;
+        }
+
+        .long-letter-card { border-left: 6px solid var(--accent); }
+
+        .chapter-num {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: var(--rose);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            color: #333;
+            margin-top: 0;
+        }
+
+        .content, .reflection-text {
+            font-size: clamp(1rem, 4vw, 1.15rem);
+            text-align: left;
+            white-space: pre-line;
+        }
+
+        .highlight { color: var(--rose); font-weight: 600; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 10vw, 5rem); color: var(--rose); margin: 0; }
+        .age-badge { font-family: 'Dancing Script', cursive; font-size: clamp(1.5rem, 5vw, 2.5rem); }
+
+        /* --- PHOTO GRID --- */
+        .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 30px 0; }
+        .photo-card { background: #fff; padding: 10px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transform: rotate(-2deg); }
+        .photo-card:nth-child(even) { transform: rotate(2deg); }
+        .photo-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+        .photo-caption { font-family: 'Dancing Script', cursive; text-align: center; margin-top: 10px; font-size: 1.2rem; color: var(--rose); }
+
+        /* --- FUTURE GRID --- */
+        .future-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
+        .future-item { background: #fff5f7; padding: 20px; border-radius: 20px; font-size: 0.95rem; border: 1px dashed var(--accent); }
+
+        /* --- BUTTONS --- */
+        .button-wrapper { text-align: center; margin: 60px 0; }
+        .next-page-btn, .back-btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background-color: var(--rose);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 10px 20px rgba(255, 133, 162, 0.3);
+        }
+        .back-btn { padding: 10px 25px; font-size: 0.9rem; margin-bottom: 20px; }
+
+        footer, .signature {
+            text-align: center;
+            padding: 60px 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--rose);
+        }
+
+        @media (max-width: 600px) { .photo-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+
+    <div id="page-one">
+        <section class="hero">
+            <div class="age-badge">Sweet Seventeen</div>
+            <h1>Happy Birthday, Baby!</h1>
+            <p>5 months of us, forever to go. ✨</p>
+        </section>
+
+        <div class="container">
+            <div class="mp3-player-box">
+                <p style="font-size: 0.8rem; margin-bottom: 10px; font-weight: 600;">That one song that reminds me of us</p>
+                <audio id="audio1" controls loop>
+                    <source src="Simoy.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="chapter-card">
+                <span class="chapter-num">Chapter 1</span>
+                <h2>"How Did We Get Here?"</h2>
+                <div class="content">
+                    Happy, happy birthday, my baby! I honestly spent so much time just staring at this blank page because how do I even start to describe someone like you? I know <span class="highlight">5 months</span> might seem like a short time to some people — like, it’s just 170 days, right? But honestly? It feels like an entire lifetime of memories already. 
+
+                    I was looking back at our first few conversations, those "Hi" and "Hello" moments where we were both being so lowkey and careful, and I can’t help but smile. Who would’ve thought that those random replies would lead to <span class="highlight">this</span>? It’s so crazy how the universe works, right? Like, out of everyone, it’s you. It’s always been you.
+
+                    You know I’m not always the best with words. Sometimes I get super shy and I just don't know how to express it, but for your birthday, I really wanted to try and tell you everything. I want you to feel exactly how much you mean to me. You’re the person I look forward to talking to every single morning, and the last person I want to say goodnight to. You’ve become my "home" in such a short span of time, and that’s honestly such a flex. I’m so proud to be with you.
+                </div>
+            </div>
+
+            <div class="chapter-card">
+                <span class="chapter-num">Chapter 2</span>
+                <h2>"Thank You"</h2>
+                <div class="content">
+                    I really need to highlight this because it’s what I love most about you. Thank you for being so <span class="highlight">gentle</span> with me. I know I can be a bit much sometimes, my energy is all over the place, I get stressed over the most random school or life things, and I can be a bit of a handful. But you? You always know how to handle me with so much grace.
+
+                    Thank you for being <span class="highlight">patient</span>. There are times when I don’t get things right away, or I’m being a bit stubborn and "clueless," but you never raise your voice or make me feel bad about it. You just stay there, understanding me, waiting for me to figure it out. Your understanding is literally my safe space. 
+
+                    In a world that’s so fast, so noisy, and sometimes so harsh, you’re my soft spot. I don’t think I’ve ever met anyone as kind-hearted as you. Like, how are you even real? Sometimes I just look at you and think, "How did I get this lucky?" You are the definition of "gentle soul," and I promise to always protect that heart of yours.
+                </div>
+            </div>
+
+            <div class="chapter-card">
+                <span class="chapter-num">Chapter 3</span>
+                <h2>"5 Months of Us" Core Memories</h2>
+                <div class="content">
+                    Think about everything we’ve done in just these 5 months. I’ll never forget that time we went to UP with Ate Keng and Kuya Sean, that was one of the few times we actually stayed out until it was dark, just walking, jogging, and enjoying the night together. Most of our days are simpler but just as special; all those photobooth dates where we spent way too much time picking the right frames and acting silly, and the countless times we went out just to eat and talk about everything. I love how you always remember the small details about me, like exactly how I like my food. I’m so incredibly lucky I get to call you mine.
+                    
+                    I love how you look when you’re genuinely laughing at something I said (even if my joke wasn't even that funny, you still make me feel like I’m a comedian). I love how you always remember the <span class="highlight">small details</span> about me, like exactly how I like my food, or the tiny things that make me annoyed. It’s those tiny things that made me realize, "Wait, this girl is actually special." I’m so incredibly lucky I get to call you mine. Every day with you is a core memory in the making.
+                </div>
+            </div>
+
+            <div class="chapter-card">
+                <span class="chapter-num">Chapter 4</span>
+                <h2>My Birthday Wish for You</h2>
+                <div class="content">
+                    Now that you're 17, my biggest wish is for you to never lose that <span class="highlight">spark</span>, and bring back your academic spark. You have this light that just makes everyone around you happy, and I hope you always keep that. I wish for your studies and all your goals to go exactly how you planned. I see how hard you work, how much effort you put into everything, and baby, you deserve all the wins in the world.
+
+                    I wish for your heart to always be light and for you to always feel as loved as you make me feel. I wish for more travels for us, more food trips, more watching movies where we probably fall asleep halfway, and more "us" milestones. I want to be there for every single one of your birthdays from here on out. I want to be the one cheering the loudest for you in everything you do. 17 is going to be your best year yet, I just know it.
+                </div>
+            </div>
+
+            <div class="chapter-card">
+                <span class="chapter-num">Chapter 5</span>
+                <h2>"Forever"</h2>
+                <div class="content">
+                    So yeah, this is just a "summary" of how much I appreciate you. 5 months down, and a whole lifetime to go. You’re my favorite person, my best friend, and my greatest blessing. I promise to keep being better for you, to keep listening, and to always give you the love and respect you deserve.
+
+                    I know I'm not perfect, but I promise to always choose you. Every single day. Enjoy your day, baby! Don't stress about anything today, just be pretty and happy, which honestly, you’re already an expert at. I got you always, through everything.
+
+                    Happy 17th birthday, mahal! I love you so, so much. Mwa! 💋
+                </div>
+            </div>
+
+            <div class="button-wrapper">
+                <p style="font-style: italic; opacity: 0.7; margin-bottom: 20px;">I have something else for you...</p>
+                <button onclick="showPage(2)" class="next-page-btn">Click here, love ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-two">
+        <div class="extension-container">
+            <button onclick="showPage(1)" class="back-btn">← Back to Main Page</button>
+
+            <div class="mp3-player-box">
+                <p>That one song that reminds me of you🎵</p>
+                <audio id="audio2" controls loop>
+                    <source src="Arthur.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <img src="14.jpg">
+                    <div class="photo-caption">Where it started 🌸</div>
+                </div>
+                <div class="photo-card">
+                    <img src="uhm.jpeg" alt="Our Memory">
+                    <div class="photo-caption">My favorite view ✨</div>
+                </div>
+            </div>
+
+            <div class="long-letter-card">
+                <h2>The Stuff I Don't Say Enough 💭</h2>
+                <div class="reflection-text">
+                    I realized that even after five chapters, I’ve barely scratched the surface of why I’m so grateful for you. Being 17 is such a pivotal time, it’s that weird stage where you’re not quite a kid but not yet an adult, and I feel so honored that I get to be the one holding your hand through it. 
+
+                    You know, sometimes I just stare at my phone waiting for your "vibrate" notification because even a simple "hey" from you literally fixes my mood. You really are my "main character." Every playlist I make, every random meme I see, I instantly think of you.
+
+                    I want to talk more about your <span class="highlight">gentleness</span>. It’s not just about how you talk to me, but how you treat the world. You have this "soft girl" aura that isn't just an aesthetic, it’s actually who you are. You’re kind to people even when you’re tired. You’re patient with me even when I’m being super <span class="highlight">kulit</span> or when I’m overthinking things that don’t even matter. 
+                </div>
+            </div>
+
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <img src="haha.jpeg" alt="Our Memory">
+                    <div class="photo-caption">Always the prettiest 👸</div>
+                </div>
+                <div class="photo-card">
+                    <img src="cote.jpeg">
+                    <div class="photo-caption">5 Months & Counting 🥂</div>
+                </div>
+            </div>
+
+            <div class="long-letter-card">
+                <h2>Deep Thoughts & Manifestations 🕯️</h2>
+                <div class="reflection-text">
+                    Being with you for 170 days has taught me so much about what it means to actually care for someone. It's not just about the "I love you" texts; it's about the way you check up on me when you know I have a long day. It's about how you're so <span class="highlight">patient</span> when I'm acting stubborn.
+
+                    I want to promise you that as you turn 17, I'll be the person you can always run to. Whether you're happy, stressed, or just bored, I'm just one call away. I want to see you grow into the woman you're meant to be, and I want to be the one right beside you, cheering the loudest. 
+
+                    Thank you for being my peace. Thank you for the laughs that make my stomach hurt. Thank you for being the most beautiful soul I've ever encountered.
+                </div>
+                
+
+            <div class="signature">
+                I love you to the moon and back. <br> Happy 17th, my baby Asia! ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageNumber) {
+            const p1 = document.getElementById('page-one');
+            const p2 = document.getElementById('page-two');
+            const a1 = document.getElementById('audio1');
+            const a2 = document.getElementById('audio2');
+
+            if (pageNumber === 2) {
+                p1.style.display = 'none';
+                p2.style.display = 'block';
+                a1.pause(); 
+                window.scrollTo(0, 0); 
+            } else {
+                p2.style.display = 'none';
+                p1.style.display = 'block';
+                a2.pause();
+                window.scrollTo(0, 0);
+            }
+        }
+    </script>
+</body>
+</html>
